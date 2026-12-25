@@ -1,0 +1,8 @@
+out/
+*.class
+.git/
+.vscode/
+*.md
+run.sh
+Dockerfile
+.dockerignore
