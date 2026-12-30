@@ -1,0 +1,48 @@
+$ python3 algoritmos_exclusion.py 2 --detalle
+--- Práctica de Exclusión Mutua Distribuida ---
+1. Servidor Centralizado
+2. Ricart y Agrawala
+3. Anillo de Token
+[R&A] Nodo 0 solicita SC (Tiempo lógico: 1)
+[R&A]    mensaje REQUEST: nodo 0 -> nodo 1 (tiempo 1)
+[R&A]    mensaje REQUEST: nodo 0 -> nodo 2 (tiempo 1)
+[R&A]    mensaje REPLY: nodo 1 -> nodo 0 (tiempo 2)
+[R&A]    mensaje REPLY: nodo 2 -> nodo 0 (tiempo 2)
+[R&A] >> NODO 0 ENTRANDO a la Sección Crítica...
+[R&A] Nodo 2 solicita SC (Tiempo lógico: 3)
+[R&A]    mensaje REQUEST: nodo 2 -> nodo 0 (tiempo 3)
+[R&A]    mensaje REQUEST: nodo 2 -> nodo 1 (tiempo 3)
+[R&A]    mensaje REPLY: nodo 1 -> nodo 2 (tiempo 4)
+[R&A] Nodo 1 solicita SC (Tiempo lógico: 5)
+[R&A]    mensaje REQUEST: nodo 1 -> nodo 0 (tiempo 5)
+[R&A]    mensaje REQUEST: nodo 1 -> nodo 2 (tiempo 5)
+[R&A]    mensaje diferido: nodo 2 responderá después a nodo 1
+[R&A] << NODO 0 SALIENDO de la Sección Crítica.
+[R&A]    mensaje REPLY: nodo 0 -> nodo 2 (tiempo 4)
+[R&A]    mensaje REPLY: nodo 0 -> nodo 1 (tiempo 6)
+[R&A] >> NODO 2 ENTRANDO a la Sección Crítica...
+[R&A] << NODO 2 SALIENDO de la Sección Crítica.
+[R&A]    mensaje REPLY: nodo 2 -> nodo 1 (tiempo 6)
+[R&A] >> NODO 1 ENTRANDO a la Sección Crítica...
+[R&A] << NODO 1 SALIENDO de la Sección Crítica.
+[R&A] Nodo 0 solicita SC (Tiempo lógico: 7)
+[R&A]    mensaje REQUEST: nodo 0 -> nodo 1 (tiempo 7)
+[R&A]    mensaje REQUEST: nodo 0 -> nodo 2 (tiempo 7)
+[R&A]    mensaje REPLY: nodo 1 -> nodo 0 (tiempo 8)
+[R&A]    mensaje REPLY: nodo 2 -> nodo 0 (tiempo 8)
+[R&A] >> NODO 0 ENTRANDO a la Sección Crítica...
+[R&A] Nodo 2 solicita SC (Tiempo lógico: 9)
+[R&A]    mensaje REQUEST: nodo 2 -> nodo 0 (tiempo 9)
+[R&A]    mensaje REQUEST: nodo 2 -> nodo 1 (tiempo 9)
+[R&A]    mensaje REPLY: nodo 1 -> nodo 2 (tiempo 10)
+[R&A] << NODO 0 SALIENDO de la Sección Crítica.
+[R&A]    mensaje REPLY: nodo 0 -> nodo 2 (tiempo 10)
+[R&A] >> NODO 2 ENTRANDO a la Sección Crítica...
+[R&A] Nodo 1 solicita SC (Tiempo lógico: 11)
+[R&A]    mensaje REQUEST: nodo 1 -> nodo 0 (tiempo 11)
+[R&A]    mensaje REQUEST: nodo 1 -> nodo 2 (tiempo 11)
+[R&A]    mensaje REPLY: nodo 0 -> nodo 1 (tiempo 12)
+[R&A] << NODO 2 SALIENDO de la Sección Crítica.
+[R&A]    mensaje REPLY: nodo 2 -> nodo 1 (tiempo 12)
+[R&A] >> NODO 1 ENTRANDO a la Sección Crítica...
+[R&A] << NODO 1 SALIENDO de la Sección Crítica.

@@ -1,0 +1,59 @@
+name: sincronizacion-relojes
+
+x-pc: &pc
+  build: .
+  image: ape08-relojes
+  init: true
+  # Cada PC anota en /enlaces cuál es su cable, para que el switch lo encuentre
+  command: sh -c 'cat /sys/class/net/eth0/iflink > /enlaces/$$NODO && exec sleep infinity'
+  volumes:
+    - ./resultados:/resultados
+    - enlaces:/enlaces
+
+services:
+  pc1:
+    <<: *pc
+    hostname: PC1
+    environment: { NODO: PC1 }
+    networks: { lan: { ipv4_address: 192.168.8.10 } }
+  pc2:
+    <<: *pc
+    hostname: PC2
+    environment: { NODO: PC2 }
+    networks: { lan: { ipv4_address: 192.168.8.11 } }
+  pc3:
+    <<: *pc
+    hostname: PC3
+    environment: { NODO: PC3 }
+    networks: { lan: { ipv4_address: 192.168.8.12 } }
+  pc4:
+    <<: *pc
+    hostname: PC4
+    environment: { NODO: PC4 }
+    networks: { lan: { ipv4_address: 192.168.8.13 } }
+  pc5:
+    <<: *pc
+    hostname: PC5
+    environment: { NODO: PC5 }
+    networks: { lan: { ipv4_address: 192.168.8.14 } }
+
+  # Ve los cables de los contenedores y les pone la demora
+  switch:
+    image: ape08-relojes
+    depends_on: [pc1, pc2, pc3, pc4, pc5]
+    init: true
+    command: sleep infinity
+    network_mode: host
+    cap_add: [NET_ADMIN]
+    volumes:
+      - enlaces:/enlaces
+
+networks:
+  lan:
+    internal: true # sin salida a Internet, como un switch sin router
+    ipam:
+      config:
+        - subnet: 192.168.8.0/24
+
+volumes:
+  enlaces:

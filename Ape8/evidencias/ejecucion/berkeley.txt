@@ -1,0 +1,32 @@
+[PC2] ANTES: mi reloj marca 10:05:00.000
+[PC5] ANTES: mi reloj marca 09:50:00.000
+[PC4] ANTES: mi reloj marca 10:12:00.000
+[PC3] ANTES: mi reloj marca 09:55:00.000
+[PC1] ANTES: mi reloj marca 10:00:00.000
+[PC1] Soy el coordinador. Pido la hora a las demás PC
+[PC1] PC2 respondió 10:05:00.003  RTT=5.234 ms  diferencia con PC1=+299.999852 s
+[PC1] PC3 respondió 09:55:00.011  RTT=21.379 ms  diferencia con PC1=-300.000014 s
+[PC1] PC4 respondió 10:12:00.021  RTT=41.366 ms  diferencia con PC1=+719.999862 s
+[PC1] PC5 respondió 09:50:00.041  RTT=81.587 ms  diferencia con PC1=-600.000176 s
+[PC1] Diferencia promedio de los 5 relojes: +23.999905 s. Hora promedio: 10:00:24.082
+[PC1] PC1: ajusta tu reloj sumando +23.999905 segundos
+[PC1] PC2: ajusta tu reloj sumando -275.999948 segundos
+[PC1] PC3: ajusta tu reloj sumando +323.999919 segundos
+[PC1] PC4: ajusta tu reloj sumando -695.999957 segundos
+[PC1] PC5: ajusta tu reloj sumando +624.000081 segundos
+[PC2] Sumo -275.999948 s: mi reloj pasa de 10:05:00.086 a 10:00:24.086
+[PC3] Sumo +323.999919 s: mi reloj pasa de 09:55:00.094 a 10:00:24.094
+[PC4] Sumo -695.999957 s: mi reloj pasa de 10:12:00.104 a 10:00:24.104
+[PC5] Sumo +624.000081 s: mi reloj pasa de 09:50:00.124 a 10:00:24.124
+[PC1] Verificación: pido la hora otra vez
+[PC1] PC2 respondió 10:00:25.087  RTT=5.695 ms  diferencia con PC1=+0.000167 s
+[PC1] PC3 respondió 10:00:25.095  RTT=20.900 ms  diferencia con PC1=+0.000051 s
+[PC1] PC4 respondió 10:00:25.105  RTT=40.811 ms  diferencia con PC1=+0.000170 s
+[PC1] PC5 respondió 10:00:25.125  RTT=81.107 ms  diferencia con PC1=+0.000209 s
+[PC1] Mayor diferencia entre dos relojes: 0.209 ms
+[PC1] DESPUÉS: mi reloj marca 10:00:27.000
+[PC2] DESPUÉS: mi reloj marca 10:00:27.000
+[PC3] DESPUÉS: mi reloj marca 10:00:27.000
+[PC5] DESPUÉS: mi reloj marca 10:00:27.000
+[PC4] DESPUÉS: mi reloj marca 10:00:27.000
+Captura guardada: berkeley.pcap (20 paquetes)

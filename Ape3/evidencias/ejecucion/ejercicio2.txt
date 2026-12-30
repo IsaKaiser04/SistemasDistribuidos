@@ -1,0 +1,16 @@
+$ mvn -version   (JAVA_HOME en el JDK 25 de la extension de Java de VS Code)
+Apache Maven 3.8.7
+Java version: 25.0.5.1
+
+$ curl -X POST http://localhost:8080/api/cajero/simular/con-mutex
+{'modo': 'CON_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 650, 'saldoEsperado': 650, 'correcto': True}
+$ curl -X POST http://localhost:8080/api/cajero/simular/con-mutex
+{'modo': 'CON_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 650, 'saldoEsperado': 650, 'correcto': True}
+$ curl -X POST http://localhost:8080/api/cajero/simular/con-mutex
+{'modo': 'CON_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 650, 'saldoEsperado': 650, 'correcto': True}
+$ curl -X POST http://localhost:8080/api/cajero/simular/sin-mutex
+{'modo': 'SIN_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 700, 'saldoEsperado': 650, 'correcto': False}
+$ curl -X POST http://localhost:8080/api/cajero/simular/sin-mutex
+{'modo': 'SIN_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 750, 'saldoEsperado': 650, 'correcto': False}
+$ curl -X POST http://localhost:8080/api/cajero/simular/sin-mutex
+{'modo': 'SIN_MUTEX', 'saldoInicial': 1000, 'saldoFinal': 1200, 'saldoEsperado': 650, 'correcto': False}

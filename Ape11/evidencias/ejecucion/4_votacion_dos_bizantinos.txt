@@ -1,0 +1,81 @@
+$ curl -X POST http://localhost:4000/consenso/votacion -H 'Content-Type: application/json' -d '{"bizantinos":[2,3],"rondas":5,"semilla":1796988440344}'
+{
+    "rondas": 5,
+    "rondasConConsenso": 3,
+    "rondasConInconsistencias": 2,
+    "porcentajeConsenso": 60,
+    "porcentajeInconsistencias": 40
+}
+--- Registro del API Gateway
+[BFT] Decisión: Aprobar Transaccion | N=4 | bizantinos=[2, 3] | coordinador=Nodo 4 | quórum=3 | N>=3f+1: no cumple
+[BFT] Ronda 1: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 1: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 1: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 1: Nodo 2 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 1: Nodo 2 (bizantino) -> Nodo 3: SI
+[BFT] Ronda 1: Nodo 2 (bizantino) -> Nodo 4: NO
+[BFT] Ronda 1: Nodo 3 (bizantino) -> Nodo 1: SI
+[BFT] Ronda 1: Nodo 3 (bizantino) -> Nodo 2: NO
+[BFT] Ronda 1: Nodo 3 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 1: decisión final SI, consenso SI, inconsistencias 0
+[BFT] Ronda 2: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 2: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 2: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 2: Nodo 2 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 2: Nodo 2 (bizantino) -> Nodo 3: SI
+[BFT] Ronda 2: Nodo 2 (bizantino) -> Nodo 4: NO
+[BFT] Ronda 2: Nodo 3 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 2: Nodo 3 (bizantino) -> Nodo 2: NO
+[BFT] Ronda 2: Nodo 3 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 2: decisión final SI, consenso NO, inconsistencias 3
+[BFT]   - Nodo 1 no alcanzó el quórum (SI: 2, NO: 2, se necesitan 3)
+[BFT]   - Los nodos honestos no coinciden: Nodo 1=SIN_DECISION, Nodo 4=SI
+[BFT]   - El coordinador (Nodo 4) anunció SI pero el Nodo 1 decidió SIN_DECISION
+[BFT] Ronda 3: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 3: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 3: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 3: Nodo 2 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 3: Nodo 2 (bizantino) -> Nodo 3: SI
+[BFT] Ronda 3: Nodo 2 (bizantino) -> Nodo 4: NO
+[BFT] Ronda 3: Nodo 3 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 3: Nodo 3 (bizantino) -> Nodo 2: NO
+[BFT] Ronda 3: Nodo 3 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 3: decisión final SI, consenso NO, inconsistencias 3
+[BFT]   - Nodo 1 no alcanzó el quórum (SI: 2, NO: 2, se necesitan 3)
+[BFT]   - Los nodos honestos no coinciden: Nodo 1=SIN_DECISION, Nodo 4=SI
+[BFT]   - El coordinador (Nodo 4) anunció SI pero el Nodo 1 decidió SIN_DECISION
+[BFT] Ronda 4: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 4: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 4: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 4: Nodo 2 (bizantino) -> Nodo 1: SI
+[BFT] Ronda 4: Nodo 2 (bizantino) -> Nodo 3: NO
+[BFT] Ronda 4: Nodo 2 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 4: Nodo 3 (bizantino) -> Nodo 1: SI
+[BFT] Ronda 4: Nodo 3 (bizantino) -> Nodo 2: NO
+[BFT] Ronda 4: Nodo 3 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 4: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 4: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 4: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 4: decisión final SI, consenso SI, inconsistencias 0
+[BFT] Ronda 5: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 5: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 5: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 5: Nodo 2 (bizantino) -> Nodo 1: NO
+[BFT] Ronda 5: Nodo 2 (bizantino) -> Nodo 3: SI
+[BFT] Ronda 5: Nodo 2 (bizantino) -> Nodo 4: NO
+[BFT] Ronda 5: Nodo 3 (bizantino) -> Nodo 1: SI
+[BFT] Ronda 5: Nodo 3 (bizantino) -> Nodo 2: NO
+[BFT] Ronda 5: Nodo 3 (bizantino) -> Nodo 4: SI
+[BFT] Ronda 5: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 5: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 5: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 5: decisión final SI, consenso SI, inconsistencias 0

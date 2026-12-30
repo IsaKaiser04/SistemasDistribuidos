@@ -1,0 +1,47 @@
+$ python3 main.py --locales --estrategia cercania
+[W3] escuchando en 127.0.0.1:7003
+[W1] escuchando en 127.0.0.1:7001
+[W2] escuchando en 127.0.0.1:7002
+[Productor]  PED-001 destino=[2.4, 1.0] prioridad=media
+[Gateway]    PED-001 -> W2 | W1(carga=0, 4.8 km) W2(carga=0, 2.6 km) W3(carga=0, 11.8 km) | el mas cercano
+[W2] atiende PED-001 (2.6 km)
+[Productor]  PED-002 destino=[1.5, 0.7] prioridad=media
+[Gateway]    PED-002 -> W2 | W1(carga=0, 5.5 km) W2(carga=1, 1.7 km) W3(carga=0, 12.6 km) | el mas cercano
+[Productor]  PED-003 destino=[9.2, 8.0] prioridad=alta
+[W3] atiende PED-003 (2.2 km)
+[Gateway]    PED-003 -> W3 | W1(carga=0, 5.2 km) W2(carga=2, 12.2 km) W3(carga=0, 2.2 km) | el mas cercano
+[W2] termina PED-001
+[W2] atiende PED-002 (1.7 km)
+[Productor]  PED-004 destino=[5.2, 3.6] prioridad=alta
+[W1] atiende PED-004 (1.4 km)
+[Gateway]    PED-004 -> W1 | W1(carga=0, 1.4 km) W2(carga=1, 6.3 km) W3(carga=1, 8.0 km) | el mas cercano
+[Productor]  PED-005 destino=[2.6, 9.4] prioridad=alta
+[Gateway]    PED-005 -> W1 | W1(carga=1, 5.0 km) W2(carga=1, 9.8 km) W3(carga=1, 7.4 km) | el mas cercano
+[W3] termina PED-003
+[W1] termina PED-004
+[W1] atiende PED-005 (5.0 km)
+[Productor]  PED-006 destino=[8.0, 1.9] prioridad=media
+[Gateway]    PED-006 -> W1 | W1(carga=1, 4.3 km) W2(carga=1, 8.2 km) W3(carga=0, 8.3 km) | el mas cercano
+[W2] termina PED-002
+[Productor]  PED-007 destino=[6.3, 7.3] prioridad=media
+[Gateway]    PED-007 -> W1 | W1(carga=2, 2.6 km) W2(carga=0, 9.6 km) W3(carga=0, 4.6 km) | el mas cercano
+[Productor]  PED-008 destino=[8.4, 3.4] prioridad=media
+[Gateway]    PED-008 -> W1 | W1(carga=3, 3.8 km) W2(carga=0, 9.1 km) W3(carga=0, 6.8 km) | el mas cercano
+[W1] termina PED-005
+[W1] atiende PED-006 (4.3 km)
+[W1] termina PED-006
+[W1] atiende PED-007 (2.6 km)
+[W1] termina PED-007
+[W1] atiende PED-008 (3.8 km)
+[W1] termina PED-008
+
+===== RESUMEN =====
+estrategia           cercania
+pedidos              8
+asignados            8
+terminados           8
+respuesta_media_s    1.39
+respuesta_max_s      2.82
+decision_media_ms    0.01
+distribucion         {'W1': 5, 'W2': 2, 'W3': 1}
+decisiones_respaldo  0

@@ -1,6 +1,0 @@
-services:
-  ape09:
-    build: .
-    stdin_open: true
-    tty: true
-    init: true

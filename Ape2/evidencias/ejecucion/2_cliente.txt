@@ -1,0 +1,21 @@
+$ python3 cliente/cliente.py
+==========================================
+           [CLIENTE INTERACTIVO]          
+==========================================
+
+Ingrese un mensaje para enviar (o 'salir' para terminar): 
+[CLIENTE] Escribiendo mensaje: 'Hola Soy Isauro'...
+[CLIENTE] Esperando respuesta del servidor...
+[CLIENTE] <<< Respuesta recibida: PROCESADO: [HOLA SOY ISAURO] | Longitud: 15 caracteres
+
+Ingrese un mensaje para enviar (o 'salir' para terminar): 
+[CLIENTE] Escribiendo mensaje: 'PROBANDO MI SERVIDOR'...
+[CLIENTE] Esperando respuesta del servidor...
+[CLIENTE] <<< Respuesta recibida: PROCESADO: [PROBANDO MI SERVIDOR] | Longitud: 20 caracteres
+
+Ingrese un mensaje para enviar (o 'salir' para terminar): 
+[CLIENTE] Escribiendo mensaje: 'Al parecer funciona bien'...
+[CLIENTE] Esperando respuesta del servidor...
+[CLIENTE] <<< Respuesta recibida: PROCESADO: [AL PARECER FUNCIONA BIEN] | Longitud: 24 caracteres
+
+Ingrese un mensaje para enviar (o 'salir' para terminar): [CLIENTE] Finalizando sesión.

@@ -1,0 +1,17 @@
+[PC2] [0, 1, 0, 0, 0]  evento local a
+[PC2] [0, 2, 0, 0, 0]  envía m1 a PC3
+[PC5] [0, 0, 0, 0, 1]  evento local b
+[PC1] [1, 0, 0, 0, 0]  envía m2 a PC3
+[PC3] [0, 2, 1, 0, 0]  recibe m1 con V=[0, 2, 0, 0, 0]
+[PC3] [1, 2, 2, 0, 0]  recibe m2 con V=[1, 0, 0, 0, 0]
+[PC3] [1, 2, 3, 0, 0]  envía m3 a PC4
+[PC4] [1, 2, 3, 1, 0]  recibe m3 con V=[1, 2, 3, 0, 0]
+
+Comparación de los vectores:
+  PC2 envía m1 a PC3 [0, 2, 0, 0, 0]  y  PC1 envía m2 a PC3 [1, 0, 0, 0, 0]: son CONCURRENTES
+  PC2 envía m1 a PC3 [0, 2, 0, 0, 0]  y  PC3 envía m3 a PC4 [1, 2, 3, 0, 0]: el primero pasó antes
+  PC2 envía m1 a PC3 [0, 2, 0, 0, 0]  y  PC5 evento local b [0, 0, 0, 0, 1]: son CONCURRENTES
+  PC1 envía m2 a PC3 [1, 0, 0, 0, 0]  y  PC3 envía m3 a PC4 [1, 2, 3, 0, 0]: el primero pasó antes
+  PC1 envía m2 a PC3 [1, 0, 0, 0, 0]  y  PC5 evento local b [0, 0, 0, 0, 1]: son CONCURRENTES
+  PC3 envía m3 a PC4 [1, 2, 3, 0, 0]  y  PC5 evento local b [0, 0, 0, 0, 1]: son CONCURRENTES
+Captura guardada: vectores.pcap (3 paquetes)

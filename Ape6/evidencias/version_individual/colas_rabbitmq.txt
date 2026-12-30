@@ -1,0 +1,16 @@
+$ rabbitmqctl list_queues name messages consumers durable
+name	messages	consumers	durable
+cola.alertas.temperatura	0	1	true
+cola.storage.alertas	0	1	true
+cola.notificaciones	5	0	true
+cola.combustible.nivel	0	1	true
+cola.gps.telemetria	0	1	true
+cola.storage.gps	0	1	true
+
+$ rabbitmqctl list_bindings (exchange.fleet)
+source_name	destination_name	routing_key
+exchange.fleet	cola.combustible.nivel	fuel.routing
+exchange.fleet	cola.gps.telemetria	gps.routing
+exchange.fleet	cola.storage.alertas	storage.alert
+exchange.fleet	cola.storage.gps	storage.gps
+exchange.fleet	cola.alertas.temperatura	temp.alert

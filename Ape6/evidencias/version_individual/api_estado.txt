@@ -1,0 +1,24 @@
+$ curl http://localhost:8080/gateway/health
+{
+    "gateway": "UP",
+    "storage-service": "UP",
+    "processor-service": "UP",
+    "timestamp": "2026-12-30T09:37:13.723716012Z"
+}
+
+$ curl http://localhost:8080/api/processor/stats
+{
+    "gpsProcessed": 7,
+    "tempAlerts": 3,
+    "fuelAlerts": 2,
+    "discarded": 0
+}
+
+$ curl http://localhost:8080/api/fleet/status
+{
+    "totalVehicles": 3,
+    "gpsRecords": 7,
+    "activeAlerts": 5,
+    "timestamp": "2026-12-30T09:37:13.792179838Z"
+}
+

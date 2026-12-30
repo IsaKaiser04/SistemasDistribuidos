@@ -1,0 +1,33 @@
+Demora variable de ida hacia PC1: PC2 2 ms, PC3 10 ms, PC4 20 ms, PC5 40 ms
+[PC1] Servidor de tiempo listo en el puerto 8801 (UDP y TCP)
+Empieza el pico: la vuelta hacia PC5 tarda 200 ms
+Termina el pico: la vuelta hacia PC5 tarda otra vez 40 ms
+PC5: su reloj empieza con +420 s de diferencia con PC1
+ #  t1            t2            t3            RTT(ms)  Delay(ms)  Nuevo_Tiempo  Ajuste(s)    Dif.PC1(ms)
+ 1  12:35:22.000  12:28:22.042  12:35:22.087   86.271     43.135  12:28:22.085  -420.001112       -1.112
+ 2  12:28:22.286  12:28:22.328  12:28:22.365   78.116     39.058  12:28:22.367    +0.002500       +1.388
+ 3  12:28:22.568  12:28:22.607  12:28:22.645   76.863     38.431  12:28:22.645    +0.000541       +1.928
+...
+29  12:28:29.799  12:28:29.835  12:28:30.034  234.971    117.485  12:28:29.953    -0.081131      -83.078
+30  12:28:30.153  12:28:30.277  12:28:30.394  240.766    120.383  12:28:30.397    +0.003143      -79.935
+31  12:28:30.597  12:28:30.714  12:28:30.834  236.588    118.294  12:28:30.832    -0.002080      -82.016
+...
+UDP, 60 rondas: RTT mínimo 45.169, mediano 78.467 y máximo 240.766 ms. Mayor diferencia con PC1: 83.078 ms
+
+Captura guardada: latencia_udp.pcap (120 paquetes)
+[PC1] Servidor de tiempo listo en el puerto 8801 (UDP y TCP)
+Empieza el pico: la vuelta hacia PC5 tarda 200 ms
+Termina el pico: la vuelta hacia PC5 tarda otra vez 40 ms
+PC5: su reloj empieza con +420 s de diferencia con PC1
+ #  t1            t2            t3            RTT(ms)  Delay(ms)  Nuevo_Tiempo  Ajuste(s)    Dif.PC1(ms)
+ 1  12:35:53.110  12:28:53.165  12:35:53.190   79.956     39.978  12:28:53.205  -419.985407      +14.593
+ 2  12:28:53.525  12:28:53.541  12:28:53.587   61.095     30.548  12:28:53.571    -0.015096       -0.504
+ 3  12:28:53.834  12:28:53.874  12:28:53.922   88.599     44.299  12:28:53.918    -0.004009       -4.512
+...
+22  12:29:00.920  12:29:00.947  12:29:01.150  230.129    115.065  12:29:01.062    -0.088144      -85.540
+23  12:29:01.487  12:29:01.585  12:29:01.700  213.067    106.533  12:29:01.692    -0.008244      -93.783
+...
+TCP, 60 rondas: RTT mínimo 39.031, mediano 81.554 y máximo 230.129 ms. Mayor diferencia con PC1: 93.783 ms
+
+Captura guardada: latencia_tcp.pcap (767 paquetes)
+Demora fija de ida hacia PC1: PC2 2 ms, PC3 10 ms, PC4 20 ms, PC5 40 ms

@@ -1,0 +1,49 @@
+$ curl http://localhost:5000/api/metricas/resumen
+{
+    "anomalias": 0,
+    "balance": 0,
+    "consumidas": 10,
+    "consumoPorSegundo": 5.0,
+    "duracionSegundos": 2,
+    "enAlmacen": 0,
+    "produccionPorSegundo": 5.0,
+    "producidas": 10
+}
+
+$ curl http://localhost:5000/api/simulacion/estado
+{
+    "almacen": [],
+    "capacidad": 5,
+    "enEjecucion": false,
+    "finalizada": true,
+    "hilos": [
+        {
+            "estado": "TERMINATED",
+            "nombre": "Productor-1",
+            "procesadas": 5,
+            "rol": "PRODUCTOR"
+        },
+        {
+            "estado": "TERMINATED",
+            "nombre": "Productor-2",
+            "procesadas": 5,
+            "rol": "PRODUCTOR"
+        },
+        {
+            "estado": "TERMINATED",
+            "nombre": "Consumidor-1",
+            "procesadas": 5,
+            "rol": "CONSUMIDOR"
+        },
+        {
+            "estado": "TERMINATED",
+            "nombre": "Consumidor-2",
+            "procesadas": 5,
+            "rol": "CONSUMIDOR"
+        }
+    ],
+    "nivelAlmacen": 0,
+    "totalAnomalias": 0,
+    "totalConsumido": 10,
+    "totalProducido": 10
+}

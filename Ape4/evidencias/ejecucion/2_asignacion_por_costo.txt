@@ -1,0 +1,47 @@
+$ python3 main.py --locales --estrategia costo
+[W3] escuchando en 127.0.0.1:7003
+[W2] escuchando en 127.0.0.1:7002
+[W1] escuchando en 127.0.0.1:7001
+[Productor]  PED-001 destino=[2.4, 1.0] prioridad=media
+[W2] atiende PED-001 (2.6 km)
+[Gateway]    PED-001 -> W2 | W1(carga=0, 4.8 km) W2(carga=0, 2.6 km) W3(carga=0, 11.8 km) | menor costo carga + distancia
+[Productor]  PED-002 destino=[1.5, 0.7] prioridad=media
+[W1] atiende PED-002 (5.5 km)
+[Gateway]    PED-002 -> W1 | W1(carga=0, 5.5 km) W2(carga=1, 1.7 km) W3(carga=0, 12.6 km) | menor costo carga + distancia
+[Productor]  PED-003 destino=[9.2, 8.0] prioridad=alta
+[W3] atiende PED-003 (2.2 km)
+[Gateway]    PED-003 -> W3 | W1(carga=1, 5.2 km) W2(carga=1, 12.2 km) W3(carga=0, 2.2 km) | menor costo carga + distancia
+[W2] termina PED-001
+[Productor]  PED-004 destino=[5.2, 3.6] prioridad=alta
+[W2] atiende PED-004 (6.3 km)
+[Gateway]    PED-004 -> W2 | W1(carga=1, 1.4 km) W2(carga=0, 6.3 km) W3(carga=1, 8.0 km) | menor costo carga + distancia
+[Productor]  PED-005 destino=[2.6, 9.4] prioridad=alta
+[Gateway]    PED-005 -> W1 | W1(carga=1, 5.0 km) W2(carga=1, 9.8 km) W3(carga=1, 7.4 km) | menor costo carga + distancia
+[W3] termina PED-003
+[Productor]  PED-006 destino=[8.0, 1.9] prioridad=media
+[W3] atiende PED-006 (8.3 km)
+[Gateway]    PED-006 -> W3 | W1(carga=2, 4.3 km) W2(carga=1, 8.2 km) W3(carga=0, 8.3 km) | menor costo carga + distancia
+[W1] termina PED-002
+[W1] atiende PED-005 (5.0 km)
+[Productor]  PED-007 destino=[6.3, 7.3] prioridad=media
+[Gateway]    PED-007 -> W1 | W1(carga=1, 2.6 km) W2(carga=1, 9.6 km) W3(carga=1, 4.6 km) | menor costo carga + distancia
+[W2] termina PED-004
+[Productor]  PED-008 destino=[8.4, 3.4] prioridad=media
+[W2] atiende PED-008 (9.1 km)
+[Gateway]    PED-008 -> W2 | W1(carga=2, 3.8 km) W2(carga=0, 9.1 km) W3(carga=1, 6.8 km) | menor costo carga + distancia
+[W1] termina PED-005
+[W1] atiende PED-007 (2.6 km)
+[W3] termina PED-006
+[W1] termina PED-007
+[W2] termina PED-008
+
+===== RESUMEN =====
+estrategia           costo
+pedidos              8
+asignados            8
+terminados           8
+respuesta_media_s    1.16
+respuesta_max_s      1.62
+decision_media_ms    0.01
+distribucion         {'W1': 3, 'W2': 3, 'W3': 2}
+decisiones_respaldo  0

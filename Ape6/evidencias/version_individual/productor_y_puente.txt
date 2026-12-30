@@ -1,0 +1,30 @@
+$ python prueba_alertas.py
+Publicado: flota/VH-001/gps
+Publicado: flota/VH-001/temperatura
+Publicado: flota/VH-001/combustible
+
+$ python simulador_sensores.py --rondas 2 --pausa 1
+Iniciando simulador de sensores IoT...
+[2026-12-30T04:37:03.620437] Datos publicados para VH-001
+[2026-12-30T04:37:03.622058] Conectado al broker MQTT localhost:1883 (rc=Success)
+[2026-12-30T04:37:04.620724] Datos publicados para VH-002
+[2026-12-30T04:37:05.621637] Datos publicados para VH-003
+[2026-12-30T04:37:06.622480] Datos publicados para VH-001
+[2026-12-30T04:37:07.623208] Datos publicados para VH-002
+[2026-12-30T04:37:08.624443] Datos publicados para VH-003
+
+$ python mqtt_rabbitmq_bridge.py
+Conectado a RabbitMQ localhost:5672; colas listas
+Bridge MQTT-RabbitMQ iniciado (MQTT localhost:1883)...
+-> cola.gps.telemetria: VH-001
+-> cola.alertas.temperatura: VH-001
+-> cola.combustible.nivel: VH-001
+-> cola.gps.telemetria: VH-001
+-> cola.gps.telemetria: VH-002
+-> cola.combustible.nivel: VH-002
+-> cola.gps.telemetria: VH-003
+-> cola.gps.telemetria: VH-001
+-> cola.alertas.temperatura: VH-001
+-> cola.gps.telemetria: VH-002
+-> cola.alertas.temperatura: VH-002
+-> cola.gps.telemetria: VH-003

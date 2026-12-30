@@ -1,0 +1,44 @@
+$ python3 experimento_inanicion.py --retener
+[Experimento] Nodo 0 solicita SC (vuelta 1)
+[Experimento] >> NODO 0 ENTRANDO a la Sección Crítica...
+[Experimento] Nodo 2 solicita SC (vuelta 1)
+[Experimento] Nodo 1 solicita SC (vuelta 1)
+[Experimento] << NODO 0 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 0 retiene el token sin necesitarlo
+[Experimento] Nodo 0 pasa Token a Nodo 1
+[Experimento] Nodo 0 solicita SC (vuelta 2)
+[Experimento] >> NODO 1 ENTRANDO a la Sección Crítica...
+[Experimento] << NODO 1 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 1 pasa Token a Nodo 2
+[Experimento] >> NODO 2 ENTRANDO a la Sección Crítica...
+[Experimento] Nodo 1 solicita SC (vuelta 2)
+[Experimento] << NODO 2 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 2 pasa Token a Nodo 0
+[Experimento] >> NODO 0 ENTRANDO a la Sección Crítica...
+[Experimento] Nodo 2 solicita SC (vuelta 2)
+[Experimento] << NODO 0 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 0 pasa Token a Nodo 1
+[Experimento] Nodo 0 solicita SC (vuelta 3)
+[Experimento] >> NODO 1 ENTRANDO a la Sección Crítica...
+[Experimento] << NODO 1 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 1 pasa Token a Nodo 2
+[Experimento] >> NODO 2 ENTRANDO a la Sección Crítica...
+[Experimento] Nodo 1 solicita SC (vuelta 3)
+[Experimento] << NODO 2 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 2 pasa Token a Nodo 0
+[Experimento] >> NODO 0 ENTRANDO a la Sección Crítica...
+[Experimento] Nodo 2 solicita SC (vuelta 3)
+[Experimento] << NODO 0 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 0 pasa Token a Nodo 1
+[Experimento] >> NODO 1 ENTRANDO a la Sección Crítica...
+[Experimento] << NODO 1 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 1 pasa Token a Nodo 2
+[Experimento] >> NODO 2 ENTRANDO a la Sección Crítica...
+[Experimento] << NODO 2 SALIENDO de la Sección Crítica.
+[Experimento] Nodo 2 pasa Token a Nodo 0
+
+Nodo | Entradas a la SC | Espera máxima (s)
+   0 |                3 |              2.24
+   1 |                3 |              5.02
+   2 |                3 |              5.65
+Todos los nodos entraron a la SC: no hubo inanición.

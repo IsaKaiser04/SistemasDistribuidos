@@ -1,0 +1,61 @@
+$ java --version
+openjdk 17.0.21.1 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-deb12u1-Debian, mixed mode, sharing)
+
+$ javac -d out src/bully/*.java
+$ java -cp out bully.Main
+=== ESTADO INICIAL ===
+P1 [ACTIVO]
+P2 [ACTIVO]
+P3 [ACTIVO]
+P4 [ACTIVO]
+P5 [ACTIVO, COORDINADOR]
+
+=== SIMULANDO FALLA DE P5 ===
+P5 ha sido desactivado.
+
+P2 detecta que el coordinador no responde.
+No hay coordinador definido.
+
+=== INICIO DE ELECCIÓN (iniciada por P2) ===
+[01] P2 -> P3 : ELECTION (ID superior detectado)
+[02] P3 -> P2 : OK (estoy activo y soy mayor)
+[03] P2 -> P4 : ELECTION (ID superior detectado)
+[04] P4 -> P2 : OK (estoy activo y soy mayor)
+[05] P2 -> P5 : ELECTION (ID superior detectado)
+[06] P5 -> P2 : (sin respuesta) (proceso inactivo)
+
+=== INICIO DE ELECCIÓN (iniciada por P4) ===
+[07] P4 -> P5 : ELECTION (ID superior detectado)
+[08] P5 -> P4 : (sin respuesta) (proceso inactivo)
+[09] P4 -> TODOS : COORDINATOR (nadie con ID superior respondió)
+[10] P4 -> P1 : COORDINATOR (nuevo líder elegido)
+[11] P4 -> P2 : COORDINATOR (nuevo líder elegido)
+[12] P4 -> P3 : COORDINATOR (nuevo líder elegido)
+
+>>> NUEVO COORDINADOR: P4 <<<
+
+
+=== ESTADO FINAL ===
+P1 [ACTIVO]
+P2 [ACTIVO]
+P3 [ACTIVO]
+P4 [ACTIVO, COORDINADOR]
+P5 [INACTIVO]
+Nuevo coordinador: P4
+
+=== RESUMEN DE MENSAJES ===
+[01] P2 -> P3 : ELECTION (ID superior detectado)
+[02] P3 -> P2 : OK (estoy activo y soy mayor)
+[03] P2 -> P4 : ELECTION (ID superior detectado)
+[04] P4 -> P2 : OK (estoy activo y soy mayor)
+[05] P2 -> P5 : ELECTION (ID superior detectado)
+[06] P5 -> P2 : (sin respuesta) (proceso inactivo)
+[07] P4 -> P5 : ELECTION (ID superior detectado)
+[08] P5 -> P4 : (sin respuesta) (proceso inactivo)
+[09] P4 -> TODOS : COORDINATOR (nadie con ID superior respondió)
+[10] P4 -> P1 : COORDINATOR (nuevo líder elegido)
+[11] P4 -> P2 : COORDINATOR (nuevo líder elegido)
+[12] P4 -> P3 : COORDINATOR (nuevo líder elegido)
+Total de mensajes: 12

@@ -29,14 +29,39 @@ Si prefieres ejecutar los proyectos localmente desde la terminal sin utilizar co
 ### 1. Backend (Spring Boot)
 Abre una terminal en la carpeta `backend/`:
 
-  ```bash
-  cd backend
-  ./mvnw spring-boot:run
+```bash
+./gradlew bootRun
+```
 
 ### 2. Frontend (React)
-Abre una terminal en la carpeta `frontend/`:
+Abre otra terminal en la carpeta `frontend/`:
 
-    ```bash
-    cd frontend
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
+
+Abre http://localhost:5173.
+
+### Pruebas
+Desde la carpeta `backend/`:
+
+```bash
+./gradlew test
+```
+
+---
+
+## 🐳 Ejecución con Docker
+
+Desde la carpeta `ejercicio4/`:
+
+```bash
+docker compose up --build -d
+```
+
+Abre http://localhost. Los puertos 80 y 8080 deben estar libres. Para detenerlo:
+
+```bash
+docker compose down
+```

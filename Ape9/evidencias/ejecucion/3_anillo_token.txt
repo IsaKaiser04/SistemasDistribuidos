@@ -1,0 +1,19 @@
+$ python3 algoritmos_exclusion.py 3
+--- Práctica de Exclusión Mutua Distribuida ---
+1. Servidor Centralizado
+2. Ricart y Agrawala
+3. Anillo de Token
+[Anillo] Nodo 0 pasa Token a Nodo 1
+[Anillo] >> NODO 1 ENTRANDO a la Sección Crítica...
+[Anillo] << NODO 1 SALIENDO de la Sección Crítica.
+[Anillo] Nodo 1 pasa Token a Nodo 2
+[Anillo] >> NODO 2 ENTRANDO a la Sección Crítica...
+[Anillo] << NODO 2 SALIENDO de la Sección Crítica.
+[Anillo] Nodo 2 pasa Token a Nodo 0
+[Anillo] Nodo 0 pasa Token a Nodo 1
+[Anillo] >> NODO 1 ENTRANDO a la Sección Crítica...
+[Anillo] << NODO 1 SALIENDO de la Sección Crítica.
+[Anillo] Nodo 1 pasa Token a Nodo 2
+[Anillo] >> NODO 2 ENTRANDO a la Sección Crítica...
+[Anillo] << NODO 2 SALIENDO de la Sección Crítica.
+[Anillo] Nodo 2 pasa Token a Nodo 0

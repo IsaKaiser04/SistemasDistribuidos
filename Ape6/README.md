@@ -1,122 +1,151 @@
-# Parte 2 – Microservicios distribuidos (4 integrantes, 4 servicios)
+# APE 6. Microservicios con RabbitMQ y Spring Boot
 
-Reestructura de `parte2-springboot/fleet-monitor` (monolito) en **cuatro microservicios**, uno por integrante, que se conectan por red (hotspot de una laptop). `parte1-iot/` no se toca.
+Un sistema que recibe los datos de tres vehículos, procesa la ubicación y las alertas, los guarda en una base de datos y permite consultarlos desde una API REST. Continúa el trabajo del [APE 5](../Ape5).
 
-## 1. Arquitectura
+**Integrantes:** Viviana Córdova, Marco Castillo, Isauro Rivera y Ariel Tandazo
 
-```
- Laptop A: PRODUCER               Laptop B: PROCESSOR                 Laptop C: STORAGE
-┌───────────────────────┐   ┌──────────────────────────────┐   ┌───────────────────────┐
-│ simulador_sensores.py │   │ RabbitMQ (5672 / 15672)      │   │ storage-service :8083 │
-│   │ MQTT              │   │   cola.gps.telemetria        │   │  consume              │
-│   ▼                   │   │   cola.alertas.temperatura   │   │   cola.storage.gps    │
-│ Mosquitto :1883       │   │   cola.combustible.nivel     │   │   cola.storage.alertas│
-│   │ flota/#           │   │        │                     │   │  guarda en H2 (archivo)│
-│   ▼                   │AMQP│       ▼                     │   │  API REST de consulta │
-│ puente MQTT→RabbitMQ ─┼──►│ processor-service :8082      │   └──────────▲────────────┘
-└───────────────────────┘   │  valida / normaliza / alerta │              │ AMQP
-                            │  ├─► exchange.fleet ─────────┼──────────────┘
-                            │  └─► cola.notificaciones     │
-                            └──────────────▲───────────────┘
-                                           │ HTTP (stats / health)
-                          Laptop D: GATEWAY :8080  ◄──── clientes (curl / Postman / navegador)
-                              /api/fleet/**  → storage-service
-                              /api/processor/** → processor-service
-                              /gateway/health
-```
+**Docente:** José O. Guamán Q.
 
-| Servicio | Tecnología | Responsabilidad | Puerto |
-|---|---|---|---|
-| **producer-service** | Python + Mosquitto | *Produce* la telemetría (MQTT) y la lleva a RabbitMQ (puente; solo GPS y alertas) | 1883 |
-| **processor-service** | Spring Boot + RabbitMQ | *Procesa*: valida GPS, normaliza (snake_case→camelCase), construye alertas, las reenvía a `cola.notificaciones` y entrega todo a storage por `exchange.fleet` | 8082 |
-| **storage-service** | Spring Boot + JPA + H2 | *Guarda* GPS y alertas (H2 en archivo, sobrevive al reinicio) y expone la consulta | 8083 |
-| **gateway-service** | Spring Boot | Punto de entrada único: enruta y consulta el estado de los demás | 8080 |
+**Fechas:** 27 y 30 de octubre de 2026
 
-**Reparto sugerido (RabbitMQ va con el processor):**
+| Archivo | Contenido |
+|---|---|
+| [`APE06_Informe_Grupal.pdf`](APE06_Informe_Grupal.pdf) | Informe del grupo: versión grupal, capturas, preguntas de control, conclusiones y declaración de uso de IA |
+| [`microservicios/`](microservicios) | Código de la versión individual |
+| [`evidencias/`](evidencias) | Capturas y resultados de las dos versiones |
 
-| Rol | Integrante | Carpeta |
+## Dos versiones del mismo trabajo
+
+Las dos versiones consumen las colas de RabbitMQ, reenvían las alertas a una cola de notificaciones y tienen una API REST. La diferencia es cómo están divididas.
+
+| | Versión grupal | Versión individual |
 |---|---|---|
-| A – Producer | ______ | `producer-service/` |
-| B – Processor (+ RabbitMQ) | ______ | `processor-service/` |
-| C – Storage | ______ | `storage-service/` |
-| D – Gateway (+ hotspot) | ______ | `gateway-service/` |
+| Dónde está | En el informe | En la carpeta `microservicios` |
+| Organización | Una sola aplicación, `fleet-monitor` | Cuatro servicios separados |
+| Base de datos | H2 | H2 guardada en un archivo |
+| Entrada a la API | Directa a la aplicación | Por un gateway |
 
-### Mejoras respecto al monolito
-- El `exchange.fleet` ahora **se usa de verdad**: processor publica por él (`storage.gps`, `storage.alert`) y storage consume sus colas (en el monolito solo estaba declarado).
-- Mensajes entre processor y storage en **JSON con content-type**; cada servicio tiene su propio modelo (no comparten clases).
-- El puente Python **reintenta** la conexión a RabbitMQ/Mosquitto (importa para arranque en distintas laptops y cortes del hotspot).
-- Todo se configura por **variables de entorno** (no hay `localhost` fijo).
-- Storage guarda en **archivo** (`./data/fleetdb`) en lugar de memoria.
+El resto de este README explica la versión individual.
 
-## 2. Configuración de red (hotspot)
+## Cómo funciona
 
-1. La laptop D activa el hotspot; las otras 3 se conectan. Anoten la IP de cada una (`ipconfig` / `ip a`; en Windows suele ser `192.168.137.x`).
-2. **Firewall**: permitir entrada en cada laptop a los puertos que expone:
-   A: 1883 · B: 5672, 15672, 8082 · C: 8083 · D: 8080. En Windows, marcar la red del hotspot como *privada*.
-3. Mantener las laptops enchufadas y sin suspensión.
+```text
+producer --> RabbitMQ --> processor --> RabbitMQ --> storage --> H2
+                              |                         |
+                              +------> gateway <--------+
+                                          |
+                                       usuario
+```
 
-Quién necesita la IP de quién:
+| Servicio | Qué hace | Puerto |
+|---|---|---|
+| `producer-service` | Simula los vehículos con MQTT y pasa la ubicación y las alertas a RabbitMQ | 1883 |
+| `processor-service` | Revisa los datos, prepara las alertas y los envía a `storage-service` y a `cola.notificaciones` | 8082 |
+| `storage-service` | Guarda la ubicación y las alertas, y responde las consultas | 8083 |
+| `gateway-service` | Es la entrada única: envía cada consulta al servicio que corresponde | 8080 |
+
+RabbitMQ se inicia junto con `processor-service` y usa los puertos 5672 y 15672. Hay alerta si la temperatura pasa de 4 °C o el combustible baja del 20 %.
+
+## Cómo ejecutarlo en una sola computadora
+
+Se necesita Docker con Docker Compose. Desde la carpeta `Ape6/microservicios`:
+
+```bash
+(cd processor-service && docker compose up --build -d)
+(cd storage-service && docker compose up --build -d)
+(cd producer-service && docker compose up --build -d)
+(cd gateway-service && docker compose up --build -d)
+```
+
+Para enviar una alerta de temperatura y otra de combustible:
+
+```bash
+docker exec producer_simulador python prueba_alertas.py
+```
+
+Para terminar, ejecutar `docker compose down` en cada una de las cuatro carpetas.
+
+### Sin Docker para los servicios
+
+Se necesita Java 17, Maven y Python 3. Docker se usa solo para RabbitMQ y Mosquitto. Cada bloque va en una terminal, desde la carpeta `Ape6/microservicios`:
+
+```bash
+cd processor-service
+docker compose up -d rabbitmq
+mvn spring-boot:run
+```
+
+```bash
+cd storage-service
+mvn spring-boot:run
+```
+
+```bash
+cd gateway-service
+mvn spring-boot:run
+```
+
+```bash
+cd producer-service
+docker compose up -d mosquitto
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python mqtt_rabbitmq_bridge.py
+```
+
+```bash
+cd producer-service
+.venv/bin/python prueba_alertas.py
+.venv/bin/python simulador_sensores.py --rondas 2
+```
+
+## Resultado esperado
+
+| Consulta | Qué debe responder |
+|---|---|
+| http://localhost:8080/gateway/health | Los tres servicios en `UP` |
+| http://localhost:8080/api/processor/stats | Cuántos datos y alertas se procesaron |
+| http://localhost:8080/api/fleet/status | Cantidad de vehículos, registros y alertas |
+| http://localhost:8080/api/fleet/vehicle/VH-001/telemetria | Las últimas 20 ubicaciones del vehículo VH-001 |
+| http://localhost:8080/api/fleet/alerts | Las últimas 20 alertas |
+| http://localhost:15672 | Panel de RabbitMQ. Usuario `flota` y clave `flota123`, solo para esta práctica |
+
+Si se apaga `storage-service`, el gateway responde que el servicio no está disponible. Al iniciarlo de nuevo, los datos guardados siguen ahí.
+
+## Evidencias
+
+| Carpeta | Qué contiene |
+|---|---|
+| [`version_grupal/`](evidencias/version_grupal) | Capturas del informe, tomadas el 6 de noviembre de 2026: suscriptor, puente, simulador, registros en SQLite, Spring Boot y API REST |
+| [`version_individual/`](evidencias/version_individual) | Resultados en texto de una prueba del 30 de diciembre de 2026 en una sola computadora, sin Docker para los servicios |
+
+| Resultado de la versión individual | Qué muestra |
+|---|---|
+| [`productor_y_puente.txt`](evidencias/version_individual/productor_y_puente.txt) | Datos publicados y cola a la que se envía cada uno |
+| [`procesamiento_y_guardado.txt`](evidencias/version_individual/procesamiento_y_guardado.txt) | Datos procesados y guardados |
+| [`colas_rabbitmq.txt`](evidencias/version_individual/colas_rabbitmq.txt) | Las seis colas y las 5 alertas en `cola.notificaciones` |
+| [`api_estado.txt`](evidencias/version_individual/api_estado.txt) | Servicios en `UP`, 7 ubicaciones y 5 alertas guardadas |
+| [`api_telemetria_y_alertas.txt`](evidencias/version_individual/api_telemetria_y_alertas.txt) | Ubicaciones de VH-001 y detalle de las alertas |
+
+## Cómo ejecutarlo en cuatro computadoras
+
+Las computadoras deben estar en la misma red. En cada carpeta que lo necesita, copiar `.env.example` como `.env` y cambiar las IP:
 
 | Servicio | Variable | Valor |
 |---|---|---|
-| producer (puente) | `RABBITMQ_HOST` | IP de B |
-| storage | `RABBITMQ_HOST` | IP de B |
-| gateway | `STORAGE_URL` | `http://IP_de_C:8083` |
-| gateway | `PROCESSOR_URL` | `http://IP_de_B:8082` |
+| `producer-service` y `storage-service` | `RABBITMQ_HOST` | IP de la computadora con `processor-service` |
+| `gateway-service` | `PROCESSOR_URL` | `http://IP_DEL_PROCESSOR:8082` |
+| `gateway-service` | `STORAGE_URL` | `http://IP_DEL_STORAGE:8083` |
 
-## 3. Arranque
+Después, ejecutar `docker compose up --build -d` en cada computadora. El firewall debe permitir los puertos de la tabla de servicios, y también 5672 y 15672 donde está RabbitMQ. En las consultas se cambia `localhost` por la IP de la computadora con `gateway-service`.
 
-**Orden:** B (RabbitMQ + processor) → C (storage) → A (producer) → D (gateway). El puente y los consumidores reintentan, así que el orden no es estricto.
+## Si algo no responde
 
-### Con Docker (recomendado, en cada laptop)
-```bash
-cd <su-servicio>
-cp .env.example .env        # editar IPs (B no necesita .env)
-docker compose up --build -d
-docker compose logs -f
-```
-Si algún equipo no tiene Docker, ver abajo.
-
-### Sin Docker
-```bash
-# B: RabbitMQ en Docker (solo el broker) y el processor
-cd processor-service && docker compose up -d rabbitmq && mvn spring-boot:run
-
-# C: storage
-cd storage-service && RABBITMQ_HOST=<IP_B> mvn spring-boot:run
-
-# D: gateway
-cd gateway-service && STORAGE_URL=http://<IP_C>:8083 PROCESSOR_URL=http://<IP_B>:8082 mvn spring-boot:run
-
-# A: producer (Mosquitto en Docker + scripts Python)
-cd producer-service && pip install -r requirements.txt
-docker compose up -d mosquitto
-RABBITMQ_HOST=<IP_B> python3 mqtt_rabbitmq_bridge.py      # terminal 1
-python3 simulador_sensores.py --rondas 2                  # terminal 2
-```
-(En Windows PowerShell: `$env:RABBITMQ_HOST="<IP_B>"` antes del comando.)
-
-**Todo en una sola máquina:** no definan nada; los valores por defecto son `localhost` (y `host.docker.internal` en los compose). Sirve de respaldo si falla el hotspot.
-
-## 4. Pruebas (desde cualquier laptop, usando la IP de D)
-
-```bash
-curl http://<IP_D>:8080/gateway/health          # gateway, storage y processor deben salir UP
-curl http://<IP_D>:8080/api/processor/stats     # contadores del processor
-curl http://<IP_D>:8080/api/fleet/status        # vehículos, registros GPS, alertas
-curl http://<IP_D>:8080/api/fleet/vehicle/VH-001/telemetria
-curl http://<IP_D>:8080/api/fleet/alerts
-```
-Forzar alertas: en A, `python3 prueba_alertas.py` (1 GPS + 1 temperatura 7 °C + 1 combustible 15 %).
-Panel RabbitMQ: `http://<IP_B>:15672` (`flota` / `flota123`): ver colas `cola.storage.*` y `cola.notificaciones`.
-
-## 5. Problemas típicos
-
-| Síntoma | Causa probable |
+| Caso | Qué hacer |
 |---|---|
-| `/gateway/health` marca DOWN | IP mal puesta o firewall en esa laptop |
-| Puente repite "RabbitMQ no disponible" | IP de B incorrecta, puerto 5672 bloqueado o RabbitMQ aún arrancando |
-| `ACCESS_REFUSED` | usuario/clave distintos a `flota` / `flota123` |
-| Storage sin datos pero processor sí cuenta | storage no llega a RabbitMQ (revisar `RABBITMQ_HOST`) |
-| Las IP cambiaron | el hotspot se reinició; actualizar `.env` y reiniciar los servicios |
-| Puertos ocupados | detener Mosquitto/RabbitMQ instalados en el sistema |
+| Docker dice que un nombre ya está en uso | El APE 5 usa los mismos nombres. Ejecutar `docker compose down` en `Ape5/Monitoreo_Flota_MQTT_RabbitMQ` y repetir |
+| `/gateway/health` muestra `DOWN` | Esperar unos segundos. En varias computadoras, revisar las IP y el firewall |
+| El puente repite "RabbitMQ no disponible" | RabbitMQ todavía está iniciando, o la IP o el puerto 5672 no son correctos |
+| Aparece `ACCESS_REFUSED` | El usuario y la clave de RabbitMQ deben ser `flota` y `flota123` |
+| `processor-service` cuenta datos, pero la API no los muestra | `storage-service` no se conecta a RabbitMQ: revisar `RABBITMQ_HOST` |
+| Un puerto está ocupado | Detener el Mosquitto o RabbitMQ instalado en el equipo |

@@ -1,0 +1,80 @@
+$ curl http://localhost:8080/api/fleet/vehicle/VH-001/telemetria
+[
+    {
+        "id": 5,
+        "vehicleId": "VH-001",
+        "lat": -2.168682,
+        "lng": -79.919058,
+        "speed": 62.9,
+        "recordedAt": "2026-12-30T04:37:06.622480",
+        "processedAt": "2026-12-30T09:37:06.627270786Z"
+    },
+    {
+        "id": 2,
+        "vehicleId": "VH-001",
+        "lat": -2.175977,
+        "lng": -79.929911,
+        "speed": 35.2,
+        "recordedAt": "2026-12-30T04:37:03.620437",
+        "processedAt": "2026-12-30T09:37:03.624317365Z"
+    },
+    {
+        "id": 1,
+        "vehicleId": "VH-001",
+        "lat": -2.1709,
+        "lng": -79.9224,
+        "speed": 42.0,
+        "recordedAt": "2026-12-30T04:37:02.520264",
+        "processedAt": "2026-12-30T09:37:02.549187146Z"
+    }
+]
+
+$ curl http://localhost:8080/api/fleet/alerts
+[
+    {
+        "id": 5,
+        "vehicleId": "VH-002",
+        "alertType": "TEMP_ALERT",
+        "alertMessage": "Temperatura excedida",
+        "readingValue": 6.7,
+        "recordedAt": "2026-12-30T04:37:07.623208",
+        "processedAt": "2026-12-30T09:37:07.629053755Z"
+    },
+    {
+        "id": 4,
+        "vehicleId": "VH-001",
+        "alertType": "TEMP_ALERT",
+        "alertMessage": "Temperatura excedida",
+        "readingValue": 4.5,
+        "recordedAt": "2026-12-30T04:37:06.622480",
+        "processedAt": "2026-12-30T09:37:06.627558813Z"
+    },
+    {
+        "id": 3,
+        "vehicleId": "VH-002",
+        "alertType": "FUEL_LOW",
+        "alertMessage": "Combustible bajo",
+        "readingValue": 12.9,
+        "recordedAt": "2026-12-30T04:37:04.620724",
+        "processedAt": "2026-12-30T09:37:04.627125746Z"
+    },
+    {
+        "id": 2,
+        "vehicleId": "VH-001",
+        "alertType": "FUEL_LOW",
+        "alertMessage": "Combustible bajo",
+        "readingValue": 15.0,
+        "recordedAt": "2026-12-30T04:37:02.520264",
+        "processedAt": "2026-12-30T09:37:02.536723464Z"
+    },
+    {
+        "id": 1,
+        "vehicleId": "VH-001",
+        "alertType": "TEMP_ALERT",
+        "alertMessage": "Temperatura excedida",
+        "readingValue": 7.0,
+        "recordedAt": "2026-12-30T04:37:02.520264",
+        "processedAt": "2026-12-30T09:37:02.536722560Z"
+    }
+]
+

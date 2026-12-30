@@ -1,0 +1,26 @@
+Estado del puente cada 0,5 segundos: curl http://localhost:8080/api/puente/estado
+(solo se muestran los cambios)
+05:25:10 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":0,"direccion":"NINGUNA","vehiculosNorte":0,"vehiculosSur":0}
+05:25:15 {"conteoConsecutivoNorte":1,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":1,"vehiculosSur":0}
+05:25:18 {"conteoConsecutivoNorte":2,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:20 {"conteoConsecutivoNorte":3,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:22 {"conteoConsecutivoNorte":4,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:24 {"conteoConsecutivoNorte":5,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:25 {"conteoConsecutivoNorte":6,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:27 {"conteoConsecutivoNorte":6,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":1,"vehiculosSur":0}
+05:25:29 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":1,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":1}
+05:25:30 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":2,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:32 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":3,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":3}
+05:25:33 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":3,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:35 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":4,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:37 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":5,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:39 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":6,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:41 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":6,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":1}
+05:25:42 {"conteoConsecutivoNorte":1,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":1,"vehiculosSur":0}
+05:25:43 {"conteoConsecutivoNorte":2,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":2,"vehiculosSur":0}
+05:25:46 {"conteoConsecutivoNorte":2,"conteoConsecutivoSur":0,"direccion":"NORTE","vehiculosNorte":1,"vehiculosSur":0}
+05:25:47 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":1,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":1}
+05:25:48 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":2,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":2}
+05:25:52 {"conteoConsecutivoNorte":0,"conteoConsecutivoSur":2,"direccion":"SUR","vehiculosNorte":0,"vehiculosSur":1}
+
+Lecturas con vehiculos en los dos sentidos a la vez: 0 de 83

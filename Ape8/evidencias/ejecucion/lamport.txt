@@ -1,0 +1,47 @@
+[PC5] L= 1  envía  PC5-1 a PC2: (1, "Ya voy")
+[PC2] L= 2  recibe PC5-1 de PC5: max(0, 1) + 1 = 2
+[PC1] L= 1  envía  PC1-1 a PC3: (1, "Hola")
+[PC3] L= 2  recibe PC1-1 de PC1: max(0, 1) + 1 = 2
+[PC4] L= 1  envía  PC4-1 a PC2: (1, "Revisa el informe")
+[PC3] L= 3  envía  PC3-1 a PC4: (3, "Nos vemos en clase")
+[PC2] L= 3  recibe PC4-1 de PC4: max(2, 1) + 1 = 3
+[PC4] L= 4  recibe PC3-1 de PC3: max(1, 3) + 1 = 4
+[PC2] L= 4  envía  PC2-1 a PC5: (4, "Falta una captura")
+[PC5] L= 5  recibe PC2-1 de PC2: max(1, 4) + 1 = 5
+[PC1] L= 2  envía  PC1-2 a PC5: (2, "Ya voy")
+[PC5] L= 6  envía  PC5-2 a PC4: (6, "Listo")
+[PC5] L= 7  recibe PC1-2 de PC1: max(6, 2) + 1 = 7
+[PC3] L= 4  envía  PC3-2 a PC1: (4, "Nos vemos en clase")
+[PC1] L= 5  recibe PC3-2 de PC3: max(2, 4) + 1 = 5
+[PC4] L= 7  recibe PC5-2 de PC5: max(4, 6) + 1 = 7
+[PC2] L= 5  envía  PC2-2 a PC1: (5, "Falta una captura")
+[PC1] L= 6  recibe PC2-2 de PC2: max(5, 5) + 1 = 6
+[PC4] L= 8  envía  PC4-2 a PC1: (8, "De acuerdo")
+[PC1] L= 9  recibe PC4-2 de PC4: max(6, 8) + 1 = 9
+[PC1] L=10  envía  PC1-3 a PC2: (10, "Falta una captura")
+[PC2] L=11  recibe PC1-3 de PC1: max(5, 10) + 1 = 11
+[PC3] L= 5  envía  PC3-3 a PC5: (5, "Hola")
+[PC5] L= 8  recibe PC3-3 de PC3: max(7, 5) + 1 = 8
+[PC5] L= 9  envía  PC5-3 a PC1: (9, "De acuerdo")
+[PC1] L=11  recibe PC5-3 de PC5: max(10, 9) + 1 = 11
+[PC2] L=12  envía  PC2-3 a PC3: (12, "De acuerdo")
+[PC3] L=13  recibe PC2-3 de PC2: max(5, 12) + 1 = 13
+[PC4] L= 9  envía  PC4-3 a PC5: (9, "Falta una captura")
+[PC5] L=10  recibe PC4-3 de PC4: max(9, 9) + 1 = 10
+
+Orden total de los eventos (por contador y, si hay empate, por número de PC). Se lee hacia abajo:
+  L= 1  PC1 envía  PC1-1    |  L= 4  PC4 recibe PC3-1    |  L= 8  PC5 recibe PC3-3
+  L= 1  PC4 envía  PC4-1    |  L= 5  PC1 recibe PC3-2    |  L= 9  PC1 recibe PC4-2
+  L= 1  PC5 envía  PC5-1    |  L= 5  PC2 envía  PC2-2    |  L= 9  PC4 envía  PC4-3
+  L= 2  PC1 envía  PC1-2    |  L= 5  PC3 envía  PC3-3    |  L= 9  PC5 envía  PC5-3
+  L= 2  PC2 recibe PC5-1    |  L= 5  PC5 recibe PC2-1    |  L=10  PC1 envía  PC1-3
+  L= 2  PC3 recibe PC1-1    |  L= 6  PC1 recibe PC2-2    |  L=10  PC5 recibe PC4-3
+  L= 3  PC2 recibe PC4-1    |  L= 6  PC5 envía  PC5-2    |  L=11  PC1 recibe PC5-3
+  L= 3  PC3 envía  PC3-1    |  L= 7  PC4 recibe PC5-2    |  L=11  PC2 recibe PC1-3
+  L= 4  PC2 envía  PC2-1    |  L= 7  PC5 recibe PC1-2    |  L=12  PC2 envía  PC2-3
+  L= 4  PC3 envía  PC3-2    |  L= 8  PC4 envía  PC4-2    |  L=13  PC3 recibe PC2-3
+
+Mensajes enviados: 15. Recibidos: 15.
+Envío con contador menor que su recepción: 15 de 15.
+El contador siempre aumenta dentro de cada PC: sí.
+Captura guardada: lamport.pcap (15 paquetes)

@@ -1,0 +1,5 @@
+Procesos  Coordinador  Elecciones  ELECTION  OK   COORDINATOR  Total  Tiempo mediano (us)
+5         P4           2           4         2    3            9      9,4
+10        P9           2           9         7    8            24     19,2
+20        P19          2           19        17   18           54     38,4
+50        P49          2           49        47   48           144    97,2

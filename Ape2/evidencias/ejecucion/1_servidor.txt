@@ -1,0 +1,16 @@
+$ python3 servidor/servidor.py
+==========================================
+ [SERVIDOR] Servicio activo y escuchando... 
+==========================================
+
+[SERVIDOR] Nuevo mensaje detectado: 'todo bien?'
+[SERVIDOR] Respuesta generada: 'PROCESADO: [TODO BIEN?] | Longitud: 10 caracteres'
+
+[SERVIDOR] Nuevo mensaje detectado: 'Hola Soy Isauro'
+[SERVIDOR] Respuesta generada: 'PROCESADO: [HOLA SOY ISAURO] | Longitud: 15 caracteres'
+
+[SERVIDOR] Nuevo mensaje detectado: 'PROBANDO MI SERVIDOR'
+[SERVIDOR] Respuesta generada: 'PROCESADO: [PROBANDO MI SERVIDOR] | Longitud: 20 caracteres'
+
+[SERVIDOR] Nuevo mensaje detectado: 'Al parecer funciona bien'
+[SERVIDOR] Respuesta generada: 'PROCESADO: [AL PARECER FUNCIONA BIEN] | Longitud: 24 caracteres'

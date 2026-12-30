@@ -1,0 +1,12 @@
+Despues de enviar: Hola Soy Isauro
+  entrada_servidor.txt: Hola Soy Isauro
+  salida_servidor.txt:  PROCESADO: [HOLA SOY ISAURO] | Longitud: 15 caracteres
+
+Despues de enviar: PROBANDO MI SERVIDOR
+  entrada_servidor.txt: PROBANDO MI SERVIDOR
+  salida_servidor.txt:  PROCESADO: [PROBANDO MI SERVIDOR] | Longitud: 20 caracteres
+
+Despues de enviar: Al parecer funciona bien
+  entrada_servidor.txt: Al parecer funciona bien
+  salida_servidor.txt:  PROCESADO: [AL PARECER FUNCIONA BIEN] | Longitud: 24 caracteres
+

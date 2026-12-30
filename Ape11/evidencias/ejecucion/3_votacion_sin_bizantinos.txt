@@ -1,0 +1,49 @@
+$ curl -X POST http://localhost:4000/consenso/votacion -H 'Content-Type: application/json' -d '{"bizantinos":[],"rondas":3,"semilla":21}'
+{
+    "rondas": 3,
+    "rondasConConsenso": 3,
+    "rondasConInconsistencias": 0,
+    "porcentajeConsenso": 100,
+    "porcentajeInconsistencias": 0
+}
+--- Registro del API Gateway
+[BFT] Decisión: Aprobar Transaccion | N=4 | bizantinos=[] | coordinador=Nodo 4 | quórum=3 | N>=3f+1: cumple
+[BFT] Ronda 1: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 1: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 1: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 1: Nodo 2 -> Nodo 1: SI
+[BFT] Ronda 1: Nodo 2 -> Nodo 3: SI
+[BFT] Ronda 1: Nodo 2 -> Nodo 4: SI
+[BFT] Ronda 1: Nodo 3 -> Nodo 1: SI
+[BFT] Ronda 1: Nodo 3 -> Nodo 2: SI
+[BFT] Ronda 1: Nodo 3 -> Nodo 4: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 1: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 1: decisión final SI, consenso SI, inconsistencias 0
+[BFT] Ronda 2: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 2: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 2: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 2: Nodo 2 -> Nodo 1: SI
+[BFT] Ronda 2: Nodo 2 -> Nodo 3: SI
+[BFT] Ronda 2: Nodo 2 -> Nodo 4: SI
+[BFT] Ronda 2: Nodo 3 -> Nodo 1: SI
+[BFT] Ronda 2: Nodo 3 -> Nodo 2: SI
+[BFT] Ronda 2: Nodo 3 -> Nodo 4: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 2: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 2: decisión final SI, consenso SI, inconsistencias 0
+[BFT] Ronda 3: Nodo 1 -> Nodo 2: SI
+[BFT] Ronda 3: Nodo 1 -> Nodo 3: SI
+[BFT] Ronda 3: Nodo 1 -> Nodo 4: SI
+[BFT] Ronda 3: Nodo 2 -> Nodo 1: SI
+[BFT] Ronda 3: Nodo 2 -> Nodo 3: SI
+[BFT] Ronda 3: Nodo 2 -> Nodo 4: SI
+[BFT] Ronda 3: Nodo 3 -> Nodo 1: SI
+[BFT] Ronda 3: Nodo 3 -> Nodo 2: SI
+[BFT] Ronda 3: Nodo 3 -> Nodo 4: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 1: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 2: SI
+[BFT] Ronda 3: Nodo 4 -> Nodo 3: SI
+[BFT] Ronda 3: decisión final SI, consenso SI, inconsistencias 0

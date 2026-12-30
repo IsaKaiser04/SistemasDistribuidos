@@ -3,4 +3,5 @@ data/
 .env
 .idea/
 __pycache__/
+.venv/
 mosquitto/data/

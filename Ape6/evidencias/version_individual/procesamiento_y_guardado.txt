@@ -1,0 +1,27 @@
+processor-service
+2026-12-30T04:37:02.536-05:00  WARN 26786 --- [processor-service] [ntContainer#0-1] c.f.processor.consumer.AlertProcessor    : ALERTA TEMPERATURA: VH-001 = 7.0
+2026-12-30T04:37:02.536-05:00  WARN 26786 --- [processor-service] [ntContainer#1-1] c.f.processor.consumer.AlertProcessor    : ALERTA COMBUSTIBLE: VH-001 = 15.0
+2026-12-30T04:37:02.550-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-001 (-2.1709, -79.9224) 42.0 km/h
+2026-12-30T04:37:03.624-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-001 (-2.175977, -79.929911) 35.2 km/h
+2026-12-30T04:37:04.627-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-002 (-2.162781, -79.912933) 54.3 km/h
+2026-12-30T04:37:04.627-05:00  WARN 26786 --- [processor-service] [ntContainer#1-1] c.f.processor.consumer.AlertProcessor    : ALERTA COMBUSTIBLE: VH-002 = 12.9
+2026-12-30T04:37:05.627-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-003 (-2.16829, -79.924771) 33.9 km/h
+2026-12-30T04:37:06.627-05:00  WARN 26786 --- [processor-service] [ntContainer#0-1] c.f.processor.consumer.AlertProcessor    : ALERTA TEMPERATURA: VH-001 = 4.5
+2026-12-30T04:37:06.627-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-001 (-2.168682, -79.919058) 62.9 km/h
+2026-12-30T04:37:07.629-05:00  WARN 26786 --- [processor-service] [ntContainer#0-1] c.f.processor.consumer.AlertProcessor    : ALERTA TEMPERATURA: VH-002 = 6.7
+2026-12-30T04:37:07.629-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-002 (-2.175797, -79.92891) 34.8 km/h
+2026-12-30T04:37:08.630-05:00  INFO 26786 --- [processor-service] [ntContainer#2-1] c.fleet.processor.consumer.GpsProcessor  : GPS procesado: VH-003 (-2.171991, -79.922279) 58.9 km/h
+
+storage-service
+2026-12-30T04:37:02.598-05:00  WARN 26814 --- [storage-service] [ntContainer#1-1] c.f.storage.consumer.StorageConsumer     : Alerta guardada: VH-001 TEMP_ALERT
+2026-12-30T04:37:02.598-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-001
+2026-12-30T04:37:02.600-05:00  WARN 26814 --- [storage-service] [ntContainer#1-1] c.f.storage.consumer.StorageConsumer     : Alerta guardada: VH-001 FUEL_LOW
+2026-12-30T04:37:03.627-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-001
+2026-12-30T04:37:04.634-05:00  WARN 26814 --- [storage-service] [ntContainer#1-1] c.f.storage.consumer.StorageConsumer     : Alerta guardada: VH-002 FUEL_LOW
+2026-12-30T04:37:04.634-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-002
+2026-12-30T04:37:05.633-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-003
+2026-12-30T04:37:06.633-05:00  WARN 26814 --- [storage-service] [ntContainer#1-1] c.f.storage.consumer.StorageConsumer     : Alerta guardada: VH-001 TEMP_ALERT
+2026-12-30T04:37:06.633-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-001
+2026-12-30T04:37:07.632-05:00  WARN 26814 --- [storage-service] [ntContainer#1-1] c.f.storage.consumer.StorageConsumer     : Alerta guardada: VH-002 TEMP_ALERT
+2026-12-30T04:37:07.633-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-002
+2026-12-30T04:37:08.636-05:00  INFO 26814 --- [storage-service] [ntContainer#0-1] c.f.storage.consumer.StorageConsumer     : GPS guardado: VH-003

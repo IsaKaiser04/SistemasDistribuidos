@@ -1,0 +1,63 @@
+$ mvn test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.557 s -- in ec.unl.sd.impresion.ImpresionSimulationTest
+[INFO] BUILD SUCCESS
+
+$ curl -X POST "http://localhost:8081/api/impresion/start?docs=3"
+$ curl http://localhost:8081/api/impresion/state   (al terminar)
+{
+    "corriendo": false,
+    "terminado": true,
+    "bloqueado": false,
+    "documentos": 3,
+    "omitir": null,
+    "matriz": [
+        [
+            2,
+            2,
+            2
+        ],
+        [
+            2,
+            2,
+            2
+        ],
+        [
+            2,
+            2,
+            2
+        ]
+    ],
+    "secuencia": [
+        "D1",
+        "R1",
+        "I1",
+        "D2",
+        "R2",
+        "I2",
+        "D3",
+        "R3",
+        "I3"
+    ],
+    "ordenCorrecto": true,
+    "tiempoMs": 7211,
+    "eventos": [
+        "[    0 ms] Diseño prepara documento 1",
+        "[  800 ms]    ✔ Diseño terminó documento 1",
+        "[  801 ms] Revisión verifica documento 1",
+        "[ 1602 ms]    ✔ Revisión terminó documento 1",
+        "[ 1603 ms] Impresión imprime documento 1",
+        "[ 2403 ms]    ✔ Impresión terminó documento 1",
+        "[ 2404 ms] Diseño prepara documento 2",
+        "[ 3204 ms]    ✔ Diseño terminó documento 2",
+        "[ 3205 ms] Revisión verifica documento 2",
+        "[ 4006 ms]    ✔ Revisión terminó documento 2",
+        "[ 4006 ms] Impresión imprime documento 2",
+        "[ 4807 ms]    ✔ Impresión terminó documento 2",
+        "[ 4808 ms] Diseño prepara documento 3",
+        "[ 5609 ms]    ✔ Diseño terminó documento 3",
+        "[ 5609 ms] Revisión verifica documento 3",
+        "[ 6410 ms]    ✔ Revisión terminó documento 3",
+        "[ 6411 ms] Impresión imprime documento 3",
+        "[ 7211 ms]    ✔ Impresión terminó documento 3"
+    ]
+}

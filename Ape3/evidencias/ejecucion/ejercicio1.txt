@@ -1,0 +1,90 @@
+$ mvn test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.155 s -- in ec.unl.sd.parking.ParkingSimulationTest
+[INFO] BUILD SUCCESS
+
+$ curl http://localhost:8080/api/parking/state   (al terminar)
+{
+    "corriendo": false,
+    "capacidad": 4,
+    "totalVehiculos": 10,
+    "dentro": 0,
+    "maximoDentro": 4,
+    "esperando": 0,
+    "finalizados": 10,
+    "tiempoMs": 6644,
+    "cumple": true,
+    "vehiculos": [
+        {
+            "id": 1,
+            "estado": "FUERA"
+        },
+        {
+            "id": 2,
+            "estado": "FUERA"
+        },
+        {
+            "id": 3,
+            "estado": "FUERA"
+        },
+        {
+            "id": 4,
+            "estado": "FUERA"
+        },
+        {
+            "id": 5,
+            "estado": "FUERA"
+        },
+        {
+            "id": 6,
+            "estado": "FUERA"
+        },
+        {
+            "id": 7,
+            "estado": "FUERA"
+        },
+        {
+            "id": 8,
+            "estado": "FUERA"
+        },
+        {
+            "id": 9,
+            "estado": "FUERA"
+        },
+        {
+            "id": 10,
+            "estado": "FUERA"
+        }
+    ],
+    "eventos": [
+        "[    0 ms] Vehículo 1 llega al estacionamiento",
+        "[    2 ms] Vehículo 10 llega al estacionamiento",
+        "[    2 ms] Vehículo 10 INGRESA (dentro: 1/4)",
+        "[    2 ms] Vehículo 9 llega al estacionamiento",
+        "[    2 ms] Vehículo 9 INGRESA (dentro: 2/4)",
+        "[    3 ms] Vehículo 8 llega al estacionamiento",
+        "[    3 ms] Vehículo 8 INGRESA (dentro: 3/4)",
+        "[    3 ms] Vehículo 7 llega al estacionamiento",
+        "[    3 ms] Vehículo 6 llega al estacionamiento",
+        "[    3 ms] Vehículo 5 llega al estacionamiento",
+        "[    3 ms] Vehículo 4 llega al estacionamiento",
+        "[    3 ms] Vehículo 3 llega al estacionamiento",
+        "[    3 ms] Vehículo 2 llega al estacionamiento",
+        "[    4 ms] Vehículo 1 INGRESA (dentro: 4/4)",
+        "[ 1774 ms] Vehículo 10 SALE del estacionamiento",
+        "[ 1774 ms] Vehículo 7 INGRESA (dentro: 4/4)",
+        "[ 2533 ms] Vehículo 8 SALE del estacionamiento",
+        "[ 2534 ms] Vehículo 6 INGRESA (dentro: 4/4)",
+        "[ 2553 ms] Vehículo 9 SALE del estacionamiento",
+        "[ 2554 ms] Vehículo 5 INGRESA (dentro: 4/4)",
+        "[ 2935 ms] Vehículo 1 SALE del estacionamiento",
+        "[ 2935 ms] Vehículo 4 INGRESA (dentro: 4/4)",
+        "[ 4210 ms] Vehículo 5 SALE del estacionamiento",
+        "[ 4210 ms] Vehículo 3 INGRESA (dentro: 4/4)",
+        "[ 4822 ms] Vehículo 7 SALE del estacionamiento",
+        "[ 4822 ms] Vehículo 2 INGRESA (dentro: 4/4)",
+        "[ 5099 ms] Vehículo 6 SALE del estacionamiento",
+        "[ 5791 ms] Vehículo 4 SALE del estacionamiento",
+        "[ 6519 ms] Vehículo 2 SALE del estacionamiento",
+        "[ 6644 ms] Vehículo 3 SALE del estacionamiento"
+    ]
+}

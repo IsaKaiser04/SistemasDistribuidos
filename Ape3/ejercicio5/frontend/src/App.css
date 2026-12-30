@@ -32,8 +32,8 @@ td.c2 { background: #0b2a17; color: #4ade80; font-weight: 700; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; min-height: 44px; }
 .chip { padding: 8px 16px; border-radius: 999px; font-size: 1.2rem; font-weight: 700; color: #000; }
-.chip.0 { background: #4fc3f7; }
-.chip.1 { background: #ffb347; }
-.chip.2 { background: #4ade80; }
+.chip.e0 { background: #4fc3f7; }
+.chip.e1 { background: #ffb347; }
+.chip.e2 { background: #4ade80; }
 
 .log { background: #0a0d10; color: #e6edf3; border: 1px solid #2b333c; border-radius: 12px; padding: 16px; max-height: 340px; overflow: auto; font-size: 1.05rem; line-height: 1.5; }

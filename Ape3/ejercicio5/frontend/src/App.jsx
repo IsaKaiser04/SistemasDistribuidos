@@ -89,7 +89,7 @@ export default function App() {
           <h2>Secuencia de ejecución</h2>
           <div className="chips">
             {s.secuencia.map((x, i) => (
-              <span key={i} className={`chip ${PREFIJO.indexOf(x[0])}`}>{x}</span>
+              <span key={i} className={`chip e${PREFIJO.indexOf(x[0])}`}>{x}</span>
             ))}
           </div>
 
